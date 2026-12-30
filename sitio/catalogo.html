@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo · E-Cars Bolivia</title>
+<meta name="description" content="{{TOTAL}} autos eléctricos e híbridos para importar desde China a Bolivia. Filtra por marca, tipo, autonomía y precio referencial.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="assets/logo-circulo.png">
+{{OG}}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-solid>
+<div class="ambient" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<div id="site-top"></div>
+
+<main id="main" tabindex="-1">
+  <section class="page-head">
+    <div class="wrap hero-in">
+      <span class="kicker">Catálogo 2026 · 2027</span>
+      <h1>Todos los modelos</h1>
+      <p>Precios referenciales puestos en Bolivia. Como el flete y la nacionalización cambian seguido, te confirmamos el precio final en tu cotización personalizada.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Buscar modelos">
+    <form class="search reveal" id="search" role="search" onsubmit="return false">
+      <div class="search__row">
+        <div><label class="sr-only" for="f-q">Buscar</label><input class="inp" id="f-q" type="search" placeholder="Buscar por marca, modelo o versión" autocomplete="off"></div>
+        <div><label class="sr-only" for="f-marca">Marca</label><select class="select" id="f-marca"></select></div>
+        <div><label class="sr-only" for="f-tipo">Tipo</label><select class="select" id="f-tipo"></select></div>
+        <div><label class="sr-only" for="f-orden">Ordenar</label><select class="select" id="f-orden">
+          <option value="precio-asc">Precio: menor a mayor</option>
+          <option value="precio-desc">Precio: mayor a menor</option>
+          <option value="aut-desc">Mayor autonomía</option>
+          <option value="pot-desc">Mayor potencia</option>
+        </select></div>
+      </div>
+      <div class="search__more">
+        <div class="field" style="margin:0"><span class="lbl">Motor</span>
+          <div class="seg" id="f-motor" role="group" aria-label="Tipo de motor">
+            <button type="button" data-v="" aria-pressed="true">Todos</button>
+            <button type="button" data-v="ev" aria-pressed="false">100 % eléctrico</button>
+            <button type="button" data-v="hibrido" aria-pressed="false">Híbrido</button>
+          </div>
+        </div>
+        <div class="field" style="margin:0"><label for="f-precio">Precio máximo: <span class="val" id="f-precio-v"></span></label><input class="range" id="f-precio" type="range" min="9000" max="62000" step="1000"><div class="range-row"><span>$us 9.000</span><span>$us 62.000</span></div></div>
+        <div class="field" style="margin:0"><label for="f-aut">Autonomía mínima: <span class="val" id="f-aut-v"></span></label><input class="range" id="f-aut" type="range" min="0" max="800" step="50" value="0"><div class="range-row"><span>Sin mínimo</span><span>800 km</span></div></div>
+      </div>
+    </form>
+    <div class="chips-brands" id="chips" role="group" aria-label="Filtrar por marca"></div>
+  </section>
+
+  <section class="wrap" aria-labelledby="h-res" style="padding-bottom:80px">
+    <div class="results-head">
+      <div><h2 id="h-res">Resultados de tu búsqueda</h2><p class="count" id="count" aria-live="polite"></p></div>
+      <button class="btn btn--ghost btn--sm" type="button" data-quote="">¿No encuentras tu modelo? Cotízalo igual</button>
+    </div>
+    <div class="active-filters" id="active"></div>
+    <div class="cards" id="results"></div>
+  </section>
+</main>
+
+<div id="site-bottom"></div>
+
+<script src="assets/autos.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var A = window.AUTOS, U = window.ECU, T = window.TIPOS, D = window.ECDATA, I = window.ICON;
+  var maxP = Math.ceil(Math.max.apply(null, A.map(function (a) { return a.precio; })) / 1000) * 1000;
+  var $ = function (id) { return document.getElementById(id); };
+  var q = $("f-q"), marca = $("f-marca"), tipo = $("f-tipo"), orden = $("f-orden"), precio = $("f-precio"), aut = $("f-aut"), motorBox = $("f-motor");
+  precio.max = maxP; precio.value = maxP;
+
+  marca.innerHTML = '<option value="">Todas las marcas</option>' + D.BRAND_ORDER.map(function (b) { return '<option value="' + U.esc(b) + '">' + U.esc(b) + " (" + D.BRANDS[b].n + ")</option>"; }).join("");
+  tipo.innerHTML = '<option value="">Todos los tipos</option>' + Object.keys(T).filter(function (t) { return D.TYPES[t]; }).map(function (t) { return '<option value="' + t + '">' + T[t].nombre + " (" + D.TYPES[t].n + ")</option>"; }).join("");
+  $("chips").innerHTML = '<button class="chip" type="button" data-b="" aria-pressed="true">Todas <small>' + A.length + "</small></button>" + D.BRAND_ORDER.map(function (b) { return '<button class="chip" type="button" data-b="' + U.esc(b) + '" aria-pressed="false">' + U.esc(b) + " <small>" + D.BRANDS[b].n + "</small></button>"; }).join("");
+
+  var state = { q: "", marca: "", tipo: "", motor: "", precio: maxP, aut: 0, orden: "precio-asc" };
+  var p = new URLSearchParams(location.search);
+  ["q", "marca", "tipo", "motor", "orden"].forEach(function (k) { if (p.get(k)) state[k] = p.get(k); });
+  if (p.get("precio")) state.precio = +p.get("precio");
+  if (p.get("aut")) state.aut = +p.get("aut");
+
+  function syncUI() {
+    q.value = state.q; marca.value = state.marca; tipo.value = state.tipo; orden.value = state.orden; precio.value = state.precio; aut.value = state.aut;
+    $("f-precio-v").textContent = state.precio >= maxP ? "sin límite" : U.money(state.precio);
+    $("f-aut-v").textContent = state.aut ? state.aut + " km" : "sin mínimo";
+    motorBox.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === state.motor ? "true" : "false"); });
+    $("chips").querySelectorAll(".chip").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-b") === state.marca ? "true" : "false"); });
+  }
+  function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+
+  var lastKey = "";
+  function render() {
+    syncUI();
+    var words = norm(state.q).split(/\s+/).filter(Boolean);
+    var list = A.filter(function (a) {
+      if (state.marca && a.marca !== state.marca) return false;
+      if (state.tipo && a.tipo !== state.tipo) return false;
+      if (state.motor && a.motor !== state.motor) return false;
+      if (a.precio > state.precio) return false;
+      if (state.aut && !((a.autonomia || 0) >= state.aut)) return false;
+      if (words.length) { var hay = norm([a.marca, a.submarca, a.modelo, a.version, a.carroceria, T[a.tipo] && T[a.tipo].nombre].join(" ")); if (!words.every(function (w) { return hay.indexOf(w) > -1; })) return false; }
+      return true;
+    });
+    var s = state.orden;
+    list.sort(function (x, y) {
+      if (s === "precio-desc") return y.precio - x.precio;
+      if (s === "aut-desc") return (y.autonomia || 0) - (x.autonomia || 0);
+      if (s === "pot-desc") return y.potencia - x.potencia;
+      return x.precio - y.precio;
+    });
+    var key = list.map(function (a) { return a.id; }).join(",");
+    $("count").textContent = list.length + (list.length === 1 ? " modelo" : " modelos") + " de " + A.length;
+    if (key !== lastKey) {
+      lastKey = key;
+      var box = $("results");
+      box.classList.remove("stagger", "in", "done");
+      box.innerHTML = list.length ? list.map(carCard).join("") : '<div class="empty" style="grid-column:1/-1"><b>No hay modelos con esos filtros.</b>Prueba con otra marca o sube el precio máximo. También podemos cotizar un modelo que no esté en el catálogo.</div>';
+      void box.offsetWidth; box.classList.add("stagger");
+      if (window.observeReveal) window.observeReveal(box.parentNode);
+    }
+    var chips = [];
+    if (state.q) chips.push(["q", "“" + state.q + "”"]);
+    if (state.marca) chips.push(["marca", state.marca]);
+    if (state.tipo) chips.push(["tipo", T[state.tipo] ? T[state.tipo].nombre : state.tipo]);
+    if (state.motor) chips.push(["motor", state.motor === "ev" ? "100 % eléctrico" : "Híbrido"]);
+    if (state.precio < maxP) chips.push(["precio", "Hasta " + U.money(state.precio)]);
+    if (state.aut) chips.push(["aut", "Desde " + state.aut + " km"]);
+    $("active").innerHTML = chips.map(function (c) { return '<button type="button" data-k="' + c[0] + '">' + U.esc(c[1]) + " " + I.x + "</button>"; }).join("") + (chips.length ? '<button type="button" class="reset" data-k="all">Restablecer filtros</button>' : "");
+    var qs = new URLSearchParams();
+    ["q", "marca", "tipo", "motor"].forEach(function (k) { if (state[k]) qs.set(k, state[k]); });
+    if (state.orden !== "precio-asc") qs.set("orden", state.orden);
+    if (state.precio < maxP) qs.set("precio", state.precio);
+    if (state.aut) qs.set("aut", state.aut);
+    try { history.replaceState(null, "", location.pathname + (qs.toString() ? "?" + qs : "")); } catch (e) {}
+  }
+
+  var qt;
+  q.addEventListener("input", function () { clearTimeout(qt); qt = setTimeout(function () { state.q = q.value.trim(); render(); }, 180); });
+  marca.addEventListener("change", function () { state.marca = marca.value; render(); });
+  tipo.addEventListener("change", function () { state.tipo = tipo.value; render(); });
+  orden.addEventListener("change", function () { state.orden = orden.value; render(); });
+  precio.addEventListener("input", function () { state.precio = +precio.value; render(); });
+  aut.addEventListener("input", function () { state.aut = +aut.value; render(); });
+  motorBox.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { state.motor = b.getAttribute("data-v"); render(); } });
+  $("chips").addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (b) { state.marca = b.getAttribute("data-b"); render(); } });
+  $("active").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var k = b.getAttribute("data-k");
+    if (k === "all") state = { q: "", marca: "", tipo: "", motor: "", precio: maxP, aut: 0, orden: state.orden };
+    else if (k === "precio") state.precio = maxP; else if (k === "aut") state.aut = 0; else state[k] = "";
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "ecars-bolivia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio de E-Cars Bolivia con panel administrativo y base SQLite",
+  "main": "servidor.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning servidor.js",
+    "usuario": "node --disable-warning=ExperimentalWarning usuario.js"
+  }
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo · E-Cars Bolivia</title>
+<meta name="description" content="Ficha técnica, precio referencial y cotización personalizada para importar tu auto eléctrico desde China a Bolivia.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="assets/logo-circulo.png">
+{{OG}}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-solid>
+<div class="ambient" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<div id="site-top"></div>
+
+<main id="main" tabindex="-1">
+  <div class="wrap" id="model"></div>
+
+  <section class="sec" aria-labelledby="h-more" style="padding-top:72px">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div><span class="kicker" id="more-k">Más modelos</span><h2 id="h-more">Otros modelos</h2></div>
+        <div style="display:flex;gap:16px;align-items:center">
+          <a class="link-arrow" id="more-all" href="catalogo.html">Ver todo <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <div class="rail-nav" data-rail="rail-more">
+            <button type="button" data-prev aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="rail stagger" id="rail-more"></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-bottom"></div>
+
+<script src="assets/autos.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var A = window.AUTOS, U = window.ECU, T = window.TIPOS, I = window.ICON, E = window.EMPRESA;
+  var id = new URLSearchParams(location.search).get("id");
+  var a = U.byId(id) || A[0];
+  var name = a.marca + " " + a.modelo;
+  document.title = name + " " + a.version + " · E-Cars Bolivia";
+
+  var hib = a.motor === "hibrido";
+  var carga = (a.specs.filter(function (s) { return /^carga/i.test(s[0]); })[0] || [null, "Consultar"])[1];
+  var sameFam = a.familia ? A.filter(function (x) { return x.familia === a.familia; }) : [];
+  var hl = a.destacados || [];
+
+  var html =
+    '<nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span>/</span><a href="catalogo.html">Modelos</a><span>/</span><a href="catalogo.html?marca=' + encodeURIComponent(a.marca) + '">' + U.esc(a.marca) + "</a><span>/</span><span>" + U.esc(a.modelo) + "</span></nav>" +
+
+    '<div class="gallery reveal">' +
+      '<div class="gallery__main">' + U.visual(a) +
+        '<span class="tag' + (hib ? " hib" : "") + '"><i></i>' + (hib ? "Híbrido" : "100 % eléctrico") + "</span>" +
+        '<div class="loc"><span class="pin">' + I.pin + "</span>Entrega en La Paz, Cochabamba o Santa Cruz</div></div>" +
+      '<div class="gtile">' + I.road.replace("<svg", '<svg class="gi"') + '<span class="mono">Autonomía' + (hib ? " eléctrica" : "") + "</span><b>" + (a.autonomia ? a.autonomia + "<small>km</small>" : '<span style="font-size:.6em">Consultar</span>') + "</b><p>" + U.esc(a.autonomiaNota || (a.autonomia ? "Norma CLTC; en uso real suele ser menor." : "")) + "</p></div>" +
+      '<div class="gtile">' + I.battery.replace("<svg", '<svg class="gi"') + '<span class="mono">Batería</span><b style="font-size:clamp(22px,2.2vw,30px)">' + U.esc(a.bateria) + "</b><p>Química y capacidad de la batería</p></div>" +
+      '<div class="gtile">' + I.bolt.replace("<svg", '<svg class="gi"') + '<span class="mono">Potencia</span><b>' + a.potencia + "<small>CV</small></b><p>" + U.esc(a.carroceria) + "</p></div>" +
+      '<div class="gtile">' + I.plug.replace("<svg", '<svg class="gi"') + '<span class="mono">Carga</span><b style="font-size:clamp(18px,1.7vw,24px);line-height:1.2">' + U.esc(carga) + "</b><p>Tiempo de carga según fábrica</p></div>" +
+    "</div>" +
+
+    '<div class="summary reveal">' +
+      '<div><div class="s-brand">' + U.esc(U.brandLabel(a)) + '</div><h1>' + U.esc(a.modelo) + '</h1><div class="s-ver">' + U.esc(a.version) + '</div><div class="s-price">' + U.money(a.precio) + "<small>Precio referencial puesto en Bolivia. El final se confirma en tu proforma.</small></div></div>" +
+      '<div><div class="keyfacts">' +
+        '<div><span class="ki">' + I.bolt + "</span><span><b>Motor</b><span>" + (hib ? "Híbrido" : "100 % eléctrico") + "</span></span></div>" +
+        '<div><span class="ki">' + I.car + "</span><span><b>Tipo</b><span>" + U.esc(T[a.tipo] ? T[a.tipo].corto : a.tipo) + "</span></span></div>" +
+        '<div><span class="ki">' + I.road + "</span><span><b>Autonomía</b><span>" + U.esc(U.autonomiaTxt(a)) + "</span></span></div>" +
+      "</div>" +
+      (sameFam.length > 1 ? '<div style="margin-top:22px;padding:0 14px"><span class="lbl mono" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)">Versiones disponibles</span><div class="versions">' + sameFam.map(function (v) { return '<a href="modelo.html?id=' + v.id + '"' + (v.id === a.id ? ' class="cur" aria-current="page"' : "") + ">" + U.esc(v.version) + "<small>" + U.money(v.precio) + "</small></a>"; }).join("") + "</div></div>" : "") +
+      "</div>" +
+      '<div class="advisor"><div class="who"><span class="ava"><img src="assets/logo-circulo.png" alt=""></span><span><b>Asesor E-Cars</b><small>Atención en La Paz, Cochabamba y Santa Cruz</small></span></div>' +
+        '<button class="btn" type="button" data-quote="' + a.id + '">Solicitar proforma</button>' +
+        '<div class="acts"><a class="btn btn--wa btn--sm" href="' + U.waLink("Hola E-Cars, quiero información del " + name + " " + a.version + ".") + '" target="_blank" rel="noopener">' + I.wa + "WhatsApp</a>" +
+        '<a class="btn btn--wa btn--sm" href="tel:+591' + E.telefonos[0] + '">' + I.phone + E.telefonos[0] + "</a></div></div>" +
+    "</div>" +
+
+    (hl.length ? '<section class="sec" style="padding:72px 0 0" aria-labelledby="h-hl"><div class="sec__head reveal" style="margin-bottom:24px"><div><span class="kicker">Lo mejor de este modelo</span><h2 id="h-hl">Destacados</h2></div></div>' +
+      '<ul class="highlights stagger" id="hl" style="padding:0;margin:0">' + hl.map(function (h, i) { return '<li class="' + (i >= 4 ? "hidden-x" : "") + '">' + U.esc(h) + "</li>"; }).join("") + "</ul>" +
+      (hl.length > 4 ? '<div class="show-all"><button class="link-arrow" type="button" id="hl-btn" aria-expanded="false">Mostrar todo <span class="ic">' + I.chev + "</span></button></div>" : "") + "</section>" : "") +
+
+    '<div class="banner reveal" style="margin-top:56px"><div><b>¿Te interesa el ' + U.esc(a.modelo) + "? Te enviamos el precio real de hoy.</b><small>El flete y la nacionalización cambian seguido. Pide tu cotización y proforma personalizada, sin compromiso, con contrato notariado al cerrar.</small></div>" +
+      '<button class="btn" type="button" data-quote="' + a.id + '">Cotizar este modelo</button></div>' +
+
+    '<section class="sec" style="padding:56px 0 0" aria-label="Cuántos días te dura una carga">' +
+    (a.autonomia ? '<div class="calc reveal"><div><span class="kicker">Haz la prueba</span><h2>¿Cuántos días te dura una carga?</h2><p class="lede">Mueve la barra según los kilómetros que manejas al día.</p>' +
+      '<div class="field"><label for="calc-km">Kilómetros al día: <span id="calc-km-v" class="val">40 km</span></label><input class="range" id="calc-km" type="range" min="10" max="200" step="5" value="40"><div class="range-row"><span>10 km</span><span>200 km</span></div></div></div>' +
+      '<div class="calc__out" aria-live="polite"><div class="calc__days"><span id="calc-days">0</span><small>días por carga</small></div><div class="calc__bar" id="calc-bar" aria-hidden="true">' + new Array(15).join("<i></i>") + '</div><p class="calc__note" id="calc-note"></p></div></div>' : "") +
+    "</section>" +
+
+    '<details class="dtable reveal" open style="margin-top:56px"><summary><h2>Ficha técnica</h2><span class="pm" aria-hidden="true">' + I.chev + "</span></summary>" +
+      '<div class="rows">' + a.specs.map(function (s) { return "<div><span>" + U.esc(s[0]) + "</span><b>" + U.esc(s[1]) + "</b></div>"; }).join("") +
+      "<div><span>Motorización</span><b>" + (hib ? "Híbrido" : "100 % eléctrico") + "</b></div><div><span>Carrocería</span><b>" + U.esc(a.carroceria) + "</b></div></div>" +
+      (a.seguridad ? '<div class="safety"><b>Seguridad</b>' + U.esc(a.seguridad) + "</div>" : "") +
+    "</details>";
+
+  document.getElementById("model").innerHTML = html;
+
+  var hb = document.getElementById("hl-btn");
+  if (hb) hb.addEventListener("click", function () {
+    var box = document.getElementById("hl"), all = !box.classList.contains("all");
+    box.classList.toggle("all", all); hb.setAttribute("aria-expanded", all ? "true" : "false");
+    hb.firstChild.nodeValue = all ? "Mostrar menos " : "Mostrar todo ";
+  });
+
+  var km = document.getElementById("calc-km");
+  if (km) {
+    var bars = document.querySelectorAll("#calc-bar i"), real = Math.round(a.autonomia * 0.8);
+    var calc = function () {
+      var k = +km.value, d = Math.floor(real / k);
+      document.getElementById("calc-km-v").textContent = k + " km";
+      document.getElementById("calc-days").textContent = d;
+      [].forEach.call(bars, function (b, i) { b.classList.toggle("on", i < d); });
+      document.getElementById("calc-note").innerHTML = "Recorres unos <b>" + real + " km reales</b> por carga" + (hib ? " en modo eléctrico" : "") + ". " + (d >= 7 ? "Te alcanza para cargar una vez por semana." : d >= 1 ? "Cargando en casa cada " + d + (d === 1 ? " día" : " días") + " estás cubierto." : "Para ese recorrido te conviene un modelo con más batería.") + "<br><small>Calculado con el 80 % de la autonomía oficial, para acercarlo al uso real.</small>";
+    };
+    km.addEventListener("input", calc); calc();
+  }
+
+  var more = A.filter(function (x) { return x.marca === a.marca && x.id !== a.id; });
+  if (more.length < 4) more = more.concat(A.filter(function (x) { return x.tipo === a.tipo && x.marca !== a.marca; }).sort(function (x, y) { return Math.abs(x.precio - a.precio) - Math.abs(y.precio - a.precio); }).slice(0, 8 - more.length));
+  document.getElementById("rail-more").innerHTML = more.slice(0, 10).map(carCard).join("");
+  document.getElementById("h-more").textContent = "Otros modelos de " + a.marca;
+  document.getElementById("more-all").href = "catalogo.html?marca=" + encodeURIComponent(a.marca);
+})();
+</script>
+</body>
+</html>

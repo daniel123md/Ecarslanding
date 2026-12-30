@@ -1,0 +1,392 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Cars Bolivia · Autos eléctricos importados desde China</title>
+<meta name="description" content="Importamos autos eléctricos e híbridos desde China a Bolivia. Cotización personalizada, contrato notariado y oficinas en La Paz, Cochabamba y Santa Cruz. Más de 15 años importando.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="assets/logo-circulo.png">
+<meta property="og:title" content="E-Cars Bolivia · Autos eléctricos importados desde China">
+<meta property="og:description" content="{{TOTAL}} modelos eléctricos e híbridos. Cotización personalizada y contrato notariado.">
+<meta property="og:type" content="website">
+{{OG}}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<div id="site-top"></div>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero hero--scroll" aria-labelledby="h-hero">
+    <!-- Portada que cambia de imagen al bajar. Las imágenes se editan en assets/portadas.js -->
+    <div class="hs-track" id="hs-track" data-hdr-clear>
+      <div class="hs-sticky">
+        <div class="hs-slides" id="hs-slides" aria-hidden="true"></div>
+        <div class="hs-shade" aria-hidden="true"></div>
+        <div class="wrap hs-content">
+          <div class="hero-in">
+            <span class="kicker">Importadora · más de 15 años</span>
+            <h1 id="h-hero">Tu auto eléctrico, de China a <em>tu puerta</em> en Bolivia.</h1>
+            <p class="hero__lede">Lo compramos en origen, lo traemos, lo nacionalizamos y te lo entregamos completo. Con cotización a tu medida y contrato notariado.</p>
+            <div class="hero__actions">
+              <button class="btn" type="button" data-quote="">Cotizar mi auto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              <a class="btn btn--ghost" href="catalogo.html">Ver los {{TOTAL}} modelos</a>
+            </div>
+          </div>
+          <div class="hs-meta">
+            <p class="hs-caption" id="hs-caption" aria-live="polite"></p>
+            <div class="hs-dots" id="hs-dots"></div>
+          </div>
+        </div>
+        <div class="hs-scroll" aria-hidden="true"><span>Desliza</span><i></i></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="stats stagger">
+        <div class="stat"><b>15<span>+</span></b><small>años importando vehículos</small></div>
+        <div class="stat"><b>3</b><small>oficinas: La Paz, Cochabamba y Santa Cruz</small></div>
+        <div class="stat"><b>{{TOTAL}}</b><small>modelos eléctricos e híbridos</small></div>
+        <div class="stat"><b>desde <span>$us</span> {{DESDE}}</b><small>precio referencial puesto en Bolivia</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DESTACADOS ============ -->
+  <section class="sec" aria-labelledby="h-dest" style="padding-top:40px">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div><span class="kicker">Los más pedidos</span><h2 id="h-dest">Modelos que más cotizan nuestros clientes.</h2></div>
+        <div style="display:flex;gap:16px;align-items:center">
+          <a class="link-arrow" href="catalogo.html">Ver todo <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <div class="rail-nav" data-rail="rail-dest">
+            <button type="button" data-prev aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="rail stagger" id="rail-dest"></div>
+    </div>
+  </section>
+
+  <!-- ============ MARCAS ============ -->
+  <section class="sec brands-sec" id="marcas" aria-labelledby="h-marcas" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div><span class="kicker">Marcas</span><h2 id="h-marcas">Las marcas que traemos desde China.</h2></div>
+        <p>Fabricantes con años en el mercado eléctrico, baterías LFP de larga vida y repuestos disponibles.</p>
+      </div>
+      <div class="brand-grid stagger" id="brand-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ TIPOS ============ -->
+  <section class="sec" id="tipos" aria-labelledby="h-tipos" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div><span class="kicker">Tipos de vehículo</span><h2 id="h-tipos">Para la ciudad, la familia o el trabajo.</h2></div>
+      </div>
+      <div class="types-band reveal" id="types-band"></div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESO ============ -->
+  <section class="sec process" id="proceso" aria-labelledby="h-proc">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div><span class="kicker">Cómo importamos</span><h2 id="h-proc">De la fábrica en China a tus manos, paso a paso.</h2></div>
+        <p>Tú eliges el auto. Nosotros nos encargamos de la compra, el viaje, la aduana y los papeles, y te avisamos en cada etapa.</p>
+      </div>
+      <div class="route stagger" id="route">
+        <div class="route__leg" data-at="0"><span class="route__flag"></span><span class="mono">Origen</span><b>China</b><small>Compra directa en origen y revisión del vehículo.</small></div>
+        <div class="route__leg" data-at="3"><span class="route__flag"></span><span class="mono">En camino</span><b>Puerto del Pacífico</b><small>Embarque en contenedor y transporte por tierra a Bolivia.</small></div>
+        <div class="route__leg" data-at="5"><span class="route__flag"></span><span class="mono">Destino</span><b>Bolivia</b><small>Nacionalización y entrega en tu ciudad.</small></div>
+      </div>
+      <div class="steps" id="steps">
+        <div class="steps__rail" aria-hidden="true">
+          <svg viewBox="0 0 120 260">
+            <rect class="battery-shell" x="20" y="20" width="80" height="220" rx="16"/>
+            <rect x="44" y="8" width="32" height="12" rx="4" fill="#33433d"/>
+            <rect class="battery-fill" id="bat-fill" x="30" y="30" width="60" height="200" rx="9" style="transform:scaleY(0)"/>
+            <text class="battery-txt" id="bat-txt" x="60" y="134" text-anchor="middle">0%</text>
+          </svg>
+        </div>
+        <ol>
+          <li class="step"><span class="step__n">01</span><div><h3>Eliges tu modelo</h3><p>Del catálogo o el que tú busques. Si no sabes cuál te conviene, te asesoramos según tu recorrido diario y tu presupuesto.</p></div></li>
+          <li class="step"><span class="step__n">02</span><div><h3>Recibes tu cotización y proforma</h3><p>El flete y la nacionalización cambian seguido, por eso cada cotización es personalizada, con los costos reales del momento.</p></div></li>
+          <li class="step"><span class="step__n">03</span><div><h3>Firmamos un contrato notariado</h3><p>Precio, plazos y condiciones quedan por escrito entre la empresa y tú, con respaldo legal.</p></div></li>
+          <li class="step"><span class="step__n">04</span><div><h3>Compramos tu auto en origen</h3><p>Enviamos el pago a China con las mejores tasas de giro bancario del mercado. Eso baja el costo final de tu vehículo.</p></div></li>
+          <li class="step"><span class="step__n">05</span><div><h3>Lo traemos y lo nacionalizamos</h3><p>Embarque, puerto, transporte a Bolivia y trámite en aduana. Te contamos dónde está tu auto en cada etapa.</p></div></li>
+          <li class="step"><span class="step__n">06</span><div><h3>Te lo entregamos completo</h3><p>Con todos sus accesorios y revisado antes de la entrega, en nuestras oficinas de La Paz, Cochabamba o Santa Cruz.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ POR QUÉ ============ -->
+  <section class="sec" id="por-que" aria-labelledby="h-why">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div><span class="kicker">Por qué E-Cars</span><h2 id="h-why">Importar un auto es una decisión grande. Te acompañamos en toda.</h2></div>
+      </div>
+      <div class="why">
+        <div class="why__big reveal">
+          <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">Importadora · La Paz · Cochabamba · Santa Cruz ·</textPath></text><path d="M64 38 50 62h10l-2 20 14-26H62z" fill="var(--accent-text)"/></svg>
+          <div class="num">15<span>+</span></div>
+          <p>años trayendo vehículos a Bolivia. Conocemos cada paso de la importación y cada trámite de la aduana.</p>
+        </div>
+        <div class="why__list stagger">
+          <div class="why__item"><span class="why__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><div><h3>Contrato notariado</h3><p>Cada compra se firma ante notario entre la empresa y el cliente. Tu inversión queda protegida por escrito.</p></div></div>
+          <div class="why__item"><span class="why__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18L12 4 3 10zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg></span><div><h3>Las mejores tasas de giro bancario</h3><p>Pagamos al fabricante con tasas preferenciales. Esa diferencia se nota en el precio final de tu auto.</p></div></div>
+          <div class="why__item"><span class="why__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><div><h3>Accesorios completos y verificados</h3><p>Revisamos cada vehículo antes de entregarlo. Lo recibes con todo lo que trae de fábrica.</p></div></div>
+          <div class="why__item"><span class="why__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><h3>Oficinas físicas en 3 ciudades</h3><p>Visítanos en La Paz, Cochabamba o Santa Cruz. Conversa con un asesor en persona antes de decidir.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULADORA ============ -->
+  <section class="sec" aria-labelledby="h-calc" style="padding-top:0">
+    <div class="wrap">
+      <div class="calc reveal">
+        <div>
+          <span class="kicker">Haz la prueba</span>
+          <h2 id="h-calc">¿Cuántos días te dura una carga?</h2>
+          <p class="lede">Elige un modelo y cuántos kilómetros manejas al día. Así ves si te alcanza con cargar una vez por semana.</p>
+          <div class="field"><label for="calc-model">Modelo</label><select class="select" id="calc-model"></select></div>
+          <div class="field"><label for="calc-km">Kilómetros al día: <span id="calc-km-v" class="val">40 km</span></label><input class="range" id="calc-km" type="range" min="10" max="200" step="5" value="40"><div class="range-row"><span>10 km</span><span>200 km</span></div></div>
+        </div>
+        <div class="calc__out" aria-live="polite">
+          <div class="calc__days"><span id="calc-days">8</span><small>días por carga</small></div>
+          <div class="calc__bar" id="calc-bar" aria-hidden="true"></div>
+          <p class="calc__note" id="calc-note"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OFICINAS ============ -->
+  <section class="sec" id="oficinas" aria-labelledby="h-of" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div><span class="kicker">Oficinas</span><h2 id="h-of">Visítanos en La Paz, Cochabamba y Santa Cruz.</h2></div>
+        <p>Agenda tu visita por WhatsApp y un asesor te recibe para revisar tu cotización en persona.</p>
+      </div>
+      <div class="offices stagger" id="offices"></div>
+      <div class="map reveal" id="map" role="region" aria-label="Mapa de oficinas"></div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="sec" id="preguntas" aria-labelledby="h-faq" style="padding-top:0">
+    <div class="wrap faq">
+      <div class="faq__side reveal">
+        <span class="kicker">Preguntas frecuentes</span>
+        <h2 id="h-faq">Lo que todos preguntan antes de importar.</h2>
+        <p>¿Tu duda no está aquí? Escríbenos y te respondemos con datos reales del momento.</p>
+        <a class="btn btn--ghost" id="faq-wa" target="_blank" rel="noopener">Hacer una pregunta</a>
+      </div>
+      <div class="acc reveal" id="faq"></div>
+    </div>
+  </section>
+
+  <!-- ============ COTIZAR ============ -->
+  <section class="sec" id="cotizar" aria-labelledby="h-q" style="padding-top:0">
+    <div class="wrap">
+      <div class="quote reveal">
+        <div class="quote__side">
+          <span class="kicker">Cotización personalizada</span>
+          <h2 id="h-q">Pide hoy el precio real de tu auto.</h2>
+          <p>Cuéntanos qué modelo te interesa y en qué ciudad estás. Te enviamos la cotización y la proforma con el flete y la nacionalización del momento. Sin compromiso.</p>
+          <div class="quote__contacts" id="q-contacts"></div>
+        </div>
+        <div id="q-form"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-bottom"></div>
+
+<script src="assets/autos.js"></script>
+<script src="assets/portadas.js"></script>
+<script src="assets/app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function () {
+  var A = window.AUTOS, U = window.ECU, I = window.ICON, E = window.EMPRESA;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* hero */
+  /* portada: imágenes que cambian al bajar (lista en assets/portadas.js) */
+  (function () {
+    var P = (window.PORTADAS || []).filter(function (p) { return p && p.foto; });
+    var track = document.getElementById("hs-track"), box = document.getElementById("hs-slides");
+    var cap = document.getElementById("hs-caption"), dots = document.getElementById("hs-dots");
+    if (!P.length) { track.classList.add("hs-empty"); return; }
+    track.style.setProperty("--n", P.length);
+    box.innerHTML = P.map(function (p, i) {
+      var pos = p.posicion ? "background-position:" + U.esc(p.posicion) + ";" : "";
+      if (p.video) {
+        return '<div class="hs-slide hs-slide--video' + (i === 0 ? " on" : "") + '">' +
+          (p.fondo
+            ? '<div class="hs-bg hs-bg--foto hs-bg--pc" style="background-image:url(\'' + encodeURI(p.fondo) + '\')"></div>' +
+              '<div class="hs-bg hs-bg--foto hs-bg--movil" style="background-image:url(\'' + encodeURI(p.fondoMovil || p.fondo) + '\')"></div>'
+            : '<div class="hs-bg" style="background-image:url(\'' + encodeURI(p.foto) + '\')"></div>') +
+          '<div class="hs-frame"><video muted loop playsinline preload="' + (i === 0 ? "auto" : "metadata") + '" poster="' + encodeURI(p.foto) + '" src="' + encodeURI(p.video) + '"></video></div></div>';
+      }
+      return '<div class="hs-slide' + (i === 0 ? " on" : "") + '" style="background-image:url(\'' + encodeURI(p.foto) + '\');' + pos +
+        (p.zoom ? "background-size:" + U.esc(p.zoom) + ";" : "") + '"></div>';
+    }).join("");
+    var vids = [].map.call(box.children, function (s) { return s.querySelector("video"); });
+    function playOnly(i) {
+      vids.forEach(function (v, k) {
+        if (!v) return;
+        if (k === i && !reduce.matches && !document.hidden) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else v.pause();
+      });
+    }
+    document.addEventListener("visibilitychange", function () { playOnly(cur); });
+    dots.innerHTML = P.length > 1 ? P.map(function (p, i) { return '<button type="button" aria-label="Ver imagen ' + (i + 1) + '"' + (i === 0 ? ' class="on"' : "") + "></button>"; }).join("") : "";
+    var slides = box.children, cur = -1;
+    function show(i) {
+      if (i === cur) return; cur = i;
+      for (var k = 0; k < slides.length; k++) slides[k].classList.toggle("on", k === i);
+      playOnly(i);
+      [].forEach.call(dots.children, function (d, k) { d.classList.toggle("on", k === i); });
+      var p = P[i];
+      cap.innerHTML = p.titulo ? "<b>" + U.esc(p.titulo) + "</b>" + (p.texto ? "<span>" + U.esc(p.texto) + "</span>" : "") : "";
+    }
+    function onScroll() {
+      var r = track.getBoundingClientRect(), range = track.offsetHeight - innerHeight;
+      var prog = range > 0 ? Math.min(1, Math.max(0, -r.top / range)) : 0;
+      show(Math.min(P.length - 1, Math.floor(prog * P.length)));
+    }
+    dots.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var i = [].indexOf.call(dots.children, b), range = track.offsetHeight - innerHeight;
+      window.scrollTo({ top: track.offsetTop + range * (i + 0.5) / P.length, behavior: reduce.matches ? "auto" : "smooth" });
+    });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    show(0); onScroll();
+  })();
+
+  /* destacados */
+  var dest = window.DESTACADOS || [];
+  document.getElementById("rail-dest").innerHTML = dest.map(U.byId).filter(Boolean).map(function (a) { return carCard(a); }).join("");
+
+  /* marcas y tipos */
+  document.getElementById("brand-grid").innerHTML = ECTILES.brandTiles();
+  var T = window.TIPOS, TY = ECDATA.TYPES;
+  document.getElementById("types-band").innerHTML = Object.keys(T).filter(function (t) { return TY[t]; }).map(function (t) {
+    return '<a href="catalogo.html?tipo=' + t + '">' + carSVG(t, "#c4cbc7") + '<span class="n">' + TY[t].n + (TY[t].n === 1 ? " modelo" : " modelos") + " · desde " + U.money(TY[t].min) + '</span><b>' + T[t].nombre + "</b><small>" + T[t].desc + "</small></a>";
+  }).join("");
+
+  /* proceso: batería que se carga con el scroll */
+  var steps = [].slice.call(document.querySelectorAll(".step")), legs = [].slice.call(document.querySelectorAll(".route__leg"));
+  var fill = document.getElementById("bat-fill"), txt = document.getElementById("bat-txt"), stepsBox = document.getElementById("steps");
+  var lastP = -1, lastLit = -1, ticking = false;
+  function procUpdate() {
+    ticking = false;
+    var r = stepsBox.getBoundingClientRect(), vh = innerHeight;
+    var p = reduce.matches ? 1 : Math.min(1, Math.max(0, (vh * 0.6 - r.top) / (r.height - vh * 0.2)));
+    var pr = Math.round(p * 100);
+    if (pr !== lastP) { lastP = pr; fill.style.transform = "scaleY(" + p.toFixed(3) + ")"; txt.textContent = pr + "%"; }
+    var lit = -1;
+    steps.forEach(function (s, i) { if (reduce.matches || s.getBoundingClientRect().top < vh * 0.62) lit = i; });
+    if (lit !== lastLit) {
+      lastLit = lit;
+      steps.forEach(function (s, i) { s.classList.toggle("lit", i <= lit); });
+      legs.forEach(function (l) { l.classList.toggle("on", lit >= +l.getAttribute("data-at")); });
+    }
+  }
+  function onProc() { if (!ticking) { ticking = true; requestAnimationFrame(procUpdate); } }
+  var procOn = false;
+  new IntersectionObserver(function (es) {
+    procOn = es[0].isIntersecting;
+    if (procOn) { addEventListener("scroll", onProc, { passive: true }); onProc(); } else removeEventListener("scroll", onProc);
+  }).observe(document.getElementById("proceso"));
+  reduce.addEventListener("change", procUpdate);
+  procUpdate();
+
+  /* calculadora */
+  var evs = A.filter(function (a) { return a.motor === "ev" && a.autonomia; });
+  var sel = document.getElementById("calc-model"), km = document.getElementById("calc-km");
+  sel.innerHTML = evs.map(function (a) { return '<option value="' + a.id + '"' + (a.id === "byd-seagull-405-comfort" ? " selected" : "") + ">" + U.esc(a.marca + " " + a.modelo + " " + a.version + " · " + a.autonomia + " km") + "</option>"; }).join("");
+  var bar = document.getElementById("calc-bar");
+  bar.innerHTML = new Array(15).join("<i></i>");
+  var bars = bar.querySelectorAll("i"), lastDays = -1;
+  function calc() {
+    var a = U.byId(sel.value), k = +km.value, real = Math.round(a.autonomia * 0.8);
+    var d = Math.max(0, Math.floor(real / k));
+    document.getElementById("calc-km-v").textContent = k + " km";
+    if (d !== lastDays) {
+      lastDays = d;
+      document.getElementById("calc-days").textContent = d;
+      [].forEach.call(bars, function (b, i) { b.classList.toggle("on", i < d); });
+    }
+    document.getElementById("calc-note").innerHTML = "Con el <b>" + U.esc(a.marca + " " + a.modelo) + "</b> recorres unos <b>" + real + " km reales</b> por carga. " + (d >= 7 ? "Te alcanza para cargar una vez por semana." : d >= 1 ? "Cargando en casa cada " + d + (d === 1 ? " día" : " días") + " estás cubierto." : "Para ese recorrido te conviene un modelo con más batería.") + " <br><small>Calculado con el 80 % de la autonomía oficial, para acercarlo al uso real.</small>";
+  }
+  sel.addEventListener("change", calc); km.addEventListener("input", calc); calc();
+
+  /* oficinas y mapa */
+  var offBox = document.getElementById("offices");
+  offBox.innerHTML = E.ciudades.map(function (c, i) {
+    return '<button class="office' + (i === 0 ? " on" : "") + '" type="button" data-i="' + i + '"><span class="pin">' + I.pin + "</span><span><b>Oficina " + c.nombre + "</b><small>" + U.esc(c.lugar + " · " + c.piso) + "<br>" + U.esc(c.dir) + "</small></span></button>";
+  }).join("");
+  var map = null, markers = [];
+  /* Si el mapa no puede cargar, se muestran las oficinas con su enlace a Google Maps */
+  function mapFallback() {
+    if (map) { try { map.remove(); } catch (x) {} map = null; }
+    var box = document.getElementById("map");
+    box.classList.add("map--list");
+    box.innerHTML = E.ciudades.map(function (c) {
+      return '<div class="map-card"><span class="pin">' + I.pin + "</span><div><b>E-Cars " + U.esc(c.nombre) + "</b><small>" + U.esc(c.lugar + ", " + c.piso) + "<br>" + U.esc(c.dir) + '</small><a class="btn btn--dark btn--sm" href="' + c.maps + '" target="_blank" rel="noopener">Cómo llegar</a></div></div>';
+    }).join("");
+  }
+  try {
+    if (!window.L) throw 0;
+    map = L.map("map", { scrollWheelZoom: false, zoomControl: true }).setView([-17.1, -65.6], 6);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map).once("tileerror", mapFallback);
+    var icon = L.divIcon({ className: "", html: '<div class="map-pin">' + I.pin + "</div>", iconSize: [44, 44], iconAnchor: [22, 22] });
+    markers = E.ciudades.map(function (c) {
+      return L.marker([c.lat, c.lng], { icon: icon, keyboard: true, title: "Oficina " + c.nombre }).addTo(map)
+        .bindPopup("<b>E-Cars " + c.nombre + "</b><br>" + U.esc(c.lugar) + ", " + U.esc(c.piso) + "<br>" + U.esc(c.dir) + "<br><a href='" + c.maps + "' target='_blank' rel='noopener'>Cómo llegar</a> · <a href='" + U.waLink("Hola E-Cars, quiero agendar una visita a la oficina de " + c.nombre + ".") + "' target='_blank' rel='noopener'>Agendar visita</a>");
+    });
+  } catch (e) {
+    mapFallback();
+  }
+  offBox.addEventListener("click", function (e) {
+    var b = e.target.closest(".office"); if (!b) return;
+    offBox.querySelectorAll(".office").forEach(function (o) { o.classList.toggle("on", o === b); });
+    var c = E.ciudades[+b.getAttribute("data-i")];
+    if (map) { map.flyTo([c.lat, c.lng], 16, { duration: reduce.matches ? 0 : 1.2 }); markers[+b.getAttribute("data-i")].openPopup(); }
+    else { var cards = document.querySelectorAll(".map-card"); var k = +b.getAttribute("data-i"); if (cards[k]) cards[k].scrollIntoView({ block: "nearest", behavior: reduce.matches ? "auto" : "smooth" }); }
+  });
+
+  /* FAQ */
+  document.getElementById("faq").innerHTML = FAQS.map(function (f, i) {
+    return '<details id="faq-' + i + '"' + (i === 0 ? " open" : "") + '><summary>' + U.esc(f[0]) + '<span class="pm" aria-hidden="true"></span></summary><div class="ans">' + f[1] + "</div></details>";
+  }).join("");
+  if (/^#faq-\d+$/.test(location.hash)) { var d = document.querySelector(location.hash); if (d) d.open = true; }
+  document.getElementById("faq-wa").href = U.waLink("Hola E-Cars, tengo una pregunta sobre la importación.");
+
+  /* formulario */
+  document.getElementById("q-form").innerHTML = formHTML("h");
+  document.getElementById("q-contacts").innerHTML = E.telefonos.map(function (t) {
+    return '<a href="' + "https://wa.me/591" + t + '" target="_blank" rel="noopener"><span class="ic">' + I.wa + "</span>" + t + "</a>";
+  }).join("");
+})();
+</script>
+</body>
+</html>
+
+</body></html>
