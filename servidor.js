@@ -116,9 +116,23 @@ async function atender(req, res) {
       fallos.delete(ip);
       return json(req, res, 200, { ok: true }, { 'Set-Cookie': galleta(B.abrirSesion(u.id), B.DURA / 1000) });
     }
-    if (!B.sesion(ficha(req))) return json(req, res, 401, { error: 'Tu sesión terminó. Vuelve a entrar.' });
+    const yo = B.sesion(ficha(req));
+    if (!yo) return json(req, res, 401, { error: 'Tu sesión terminó. Vuelve a entrar.' });
     if (ruta === '/api/salir' && M === 'POST') { B.cerrarSesion(ficha(req)); return json(req, res, 200, { ok: true }, { 'Set-Cookie': galleta('', 0) }); }
-    if (ruta === '/api/autos' && ver) return json(req, res, 200, { tipos: B.tipos(), autos: B.autos() });
+    if (ruta === '/api/clave' && M === 'POST') {
+      const d = await leerJson(req, 4096);
+      if (!d || typeof d.actual !== 'string' || typeof d.nueva !== 'string' || d.actual.length > 500 || d.nueva.length > 500) throw new B.Invalido('Completa los tres campos.');
+      if (d.nueva.length < 10) throw new B.Invalido('La contraseña nueva debe tener al menos 10 caracteres.');
+      if (d.nueva === d.actual) throw new B.Invalido('La contraseña nueva debe ser distinta de la actual.');
+      const ip = direccion(req), f = fallos.get(ip), g = f && f.hasta > Date.now() ? f : { n: 0, hasta: Date.now() + 9e5 };
+      if (g.n >= 10) return json(req, res, 429, { error: 'Demasiados intentos. Espera 15 minutos.' });
+      g.n++; fallos.set(ip, g);
+      if (!await B.comprobar(yo.usuario, d.actual)) return json(req, res, 403, { error: 'La contraseña actual no es correcta.' });
+      fallos.delete(ip);
+      await B.crearUsuario(yo.usuario, d.nueva); /* cierra las demás sesiones */
+      return json(req, res, 200, { ok: true }, { 'Set-Cookie': galleta(B.abrirSesion(yo.id), B.DURA / 1000) });
+    }
+    if (ruta === '/api/autos' && ver) return json(req, res, 200, { tipos: B.tipos(), autos: B.autos(), usuario: yo.usuario, temporal: !!yo.temporal });
     if (ruta === '/api/autos.db' && ver) return enviar(req, res, 200, 'application/vnd.sqlite3', B.respaldo(), { 'Cache-Control': 'no-store', 'Content-Disposition': `attachment; filename="autos-${new Date().toISOString().slice(0, 10)}.db"` });
     if (ruta === '/api/fotos' && M === 'POST') {
       const b = await leer(req, 8 * 1024 * 1024);
@@ -154,9 +168,10 @@ const servidor = http.createServer((req, res) => {
 
 (async () => {
   if (!B.hayUsuarios() && process.env.ADMIN_USUARIO && process.env.ADMIN_CLAVE) { await B.crearUsuario(process.env.ADMIN_USUARIO, process.env.ADMIN_CLAVE); console.log('Cuenta del panel creada.'); }
+  const clave = B.hayUsuarios() ? null : await B.crearPorDefecto();
   servidor.listen(PUERTO, () => {
     console.log(`Sitio:  http://localhost:${PUERTO}\nPanel:  http://localhost:${PUERTO}/panel/\nDatos:  ${B.DATOS}`);
-    if (!B.hayUsuarios()) console.log('\nTodavía no hay ninguna cuenta para el panel. Créala con: npm run usuario');
+    if (clave) console.log(`\n  Usuario del panel creado (esto se muestra una sola vez):\n    Usuario:     admin\n    Contraseña:  ${clave}\n  El panel te pedirá cambiarla al entrar. Si la pierdes: npm run usuario\n`);
   });
 })().catch(e => { console.error(e.message); process.exit(1); });
 for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { servidor.close(() => process.exit(0)); setTimeout(() => process.exit(0), 3000).unref(); });

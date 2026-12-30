@@ -25,7 +25,7 @@ header .t{flex:1 1 200px}header a.b{display:inline-flex;align-items:center;text-
 #aviso{background:light-dark(#fff3cf,#3a300f);padding:12px 0;font-size:15px}
 </style>
 <header><div class="w"><img src="/assets/logo-circulo.png" alt="E-Cars Bolivia"><div class="t"><h1>Panel de autos</h1><p id="resumen">Cargando el catálogo…</p></div>
-<button class="b" id="bd" disabled>Archivo .db</button><button class="b p" id="nuevo" disabled>Agregar auto</button><a class="b" href="/" target="_blank" rel="noopener">Ver sitio</a><button class="b" id="salir">Salir</button></div></header>
+<button class="b" id="bd" disabled>Archivo .db</button><button class="b p" id="nuevo" disabled>Agregar auto</button><a class="b" href="/" target="_blank" rel="noopener">Ver sitio</a><button class="b" id="cuenta">Contraseña</button><button class="b" id="salir">Salir</button></div></header>
 <div id="aviso" role="status" hidden><div class="w"></div></div>
 <style>
 .filtros{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:10px;padding:18px 0 12px;align-items:end}
@@ -70,7 +70,7 @@ fieldset{border:0;padding:0;margin:22px 0 0}legend{font-weight:700;font-size:18p
 input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:4px;background:var(--bg)}
 .sp{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) 44px 44px;gap:6px;margin-bottom:8px}.sp button{border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
 .err{color:var(--bad);font-weight:600;margin:12px 0 0}
-#pub,#dbd{width:min(640px,100% - 24px);max-height:88dvh;border-radius:18px;margin:auto}#pub .dc,#dbd .dc{max-height:calc(88dvh - 80px)}
+#pub,#dbd,#dcl{width:min(640px,100% - 24px);max-height:88dvh;border-radius:18px;margin:auto}#dcl{width:min(420px,100% - 24px)}#dcl label{display:block;margin:12px 0 4px;color:var(--mut)}#dcl .b.p{margin-top:18px}#pub .dc,#dbd .dc,#dcl .dc{max-height:calc(88dvh - 80px)}
 #pub h3,#dbd h3{font-size:17px;margin:20px 0 6px}#pub p,#dbd p{margin:6px 0 10px}#cambios{list-style:none;margin:0;padding:0}#cambios li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}#cambios div{flex:1}#cambios span{display:block;font-size:14px;color:var(--mut);overflow-wrap:anywhere}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0b0d0c;color:#fff;border:1px solid #4a524d;border-radius:14px;padding:10px 12px 10px 18px;gap:14px;align-items:center;width:max-content;max-width:calc(100% - 24px);margin:0;inset-block-start:auto}
 #toast:popover-open{display:flex}
@@ -86,6 +86,10 @@ input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-rad
 <fieldset><legend>Ficha técnica</legend><div id="specs"></div><button type="button" class="b" id="spmas">Agregar dato</button></fieldset>
 <fieldset><legend>Textos</legend><div class="f" id="f3"></div></fieldset></div>
 <div class="dp"><button type="button" class="b d" id="fdel">Eliminar</button><button type="button" class="b" id="fdup">Duplicar</button><span class="g"></span><button class="b p" id="fok">Guardar</button></div></form></dialog>
+<dialog id="dcl" aria-labelledby="ctit"><div class="dh"><h2 id="ctit">Cambiar contraseña</h2><button type="button" class="b" id="ccerrar">Cerrar</button></div><form class="dc" id="cf">
+<p id="cnota"></p><input id="cusu" autocomplete="username" hidden><label for="cact">Contraseña actual</label><input id="cact" type="password" autocomplete="current-password" required>
+<label for="cnue">Contraseña nueva, mínimo 10 caracteres</label><input id="cnue" type="password" autocomplete="new-password" minlength="10" required><label for="crep">Repite la contraseña nueva</label><input id="crep" type="password" autocomplete="new-password" required>
+<p class="err" id="cerr" role="alert" hidden></p><button class="b p" id="cok">Guardar contraseña</button></form></dialog>
 <dialog id="dbd" aria-labelledby="dtit"><div class="dh"><h2 id="dtit">Base de datos en archivo .db</h2><button type="button" class="b" id="dcerrar">Cerrar</button></div><div class="dc">
 <p>Es un archivo SQLite con todos los autos del panel, también los ocultos. Es una copia del mismo archivo que usa el servidor. Las fotos y las contraseñas van aparte.</p>
 <div id="ddes"><h3>Descargar</h3><p>Guárdalo de vez en cuando como respaldo.</p><button class="b p" id="dbajar">Descargar base de datos</button></div>
@@ -236,6 +240,11 @@ async function leerDb(buf){const S=await sqlite(),d=new S.Database(new Uint8Arra
  return{ops,total:F.length,faltan:autos().filter(a=>!vistos.has(a.id)).length}}finally{d.close()}}
 $('bd').onclick=()=>{$('dmsg').textContent='';$('dbd').showModal()};$('dcerrar').onclick=()=>$('dbd').close();
 $('dbajar').onclick=()=>{location.href='/api/autos.db'};
+let YO='',temporal=false;
+function abrirClave(){$('cf').reset();$('cusu').value=YO;$('cerr').hidden=true;$('cnota').textContent=temporal?'Estás usando la contraseña inicial. Pon una tuya para proteger el panel.':'Usuario: '+YO;$('dcl').showModal();$('cact').focus()}
+$('cuenta').onclick=abrirClave;$('ccerrar').onclick=()=>$('dcl').close();
+$('cf').onsubmit=async e=>{e.preventDefault();const mal=m=>{$('cerr').textContent=m;$('cerr').hidden=false};if($('cnue').value!==$('crep').value)return mal('Las contraseñas nuevas no coinciden.');
+ $('cok').disabled=true;try{await api('POST','/api/clave',JSON.stringify({actual:$('cact').value,nueva:$('cnue').value}));temporal=false;$('dcl').close();$('cf').reset();aviso('Contraseña cambiada.')}catch(x){mal(x.aviso||'No se pudo conectar con el servidor.')}$('cok').disabled=false};
 $('salir').onclick=async()=>{try{await api('POST','/api/salir')}catch(e){}location.href='/panel/entrar'};
 $('dsubir').onclick=()=>$('dfile').click();
 $('dfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('dsubir').disabled=true;$('dmsg').textContent='Leyendo '+f.name+'…';
@@ -247,8 +256,8 @@ $('nuevo').onclick=()=>abrir(null);
 
 const foto_snap=()=>{};
 addEventListener('beforeunload',e=>{if(cur&&JSON.stringify([crudo(),cur.fotoId])!==cur.ini)e.preventDefault()});
-async function cargar(){const j=await api('GET','/api/autos');TIPOS=j.tipos;ov=new Map(j.autos.map(a=>[a.id,a]));db=true}
-async function iniciar(){try{await cargar()}catch(e){$('resumen').textContent='';banda(e.aviso||'No se pudo cargar el catálogo. Vuelve a cargar la página.');return}assets=true;listo=true;armarFicha();pintar()}
+async function cargar(){const j=await api('GET','/api/autos');TIPOS=j.tipos;YO=j.usuario;temporal=j.temporal;ov=new Map(j.autos.map(a=>[a.id,a]));db=true}
+async function iniciar(){try{await cargar()}catch(e){$('resumen').textContent='';banda(e.aviso||'No se pudo cargar el catálogo. Vuelve a cargar la página.');return}assets=true;listo=true;armarFicha();pintar();if(temporal)abrirClave()}
 /* al volver a la pestaña se traen los cambios hechos por otra persona */
 addEventListener('focus',()=>{if(listo&&!ocupado&&!cur)cargar().then(pintar,()=>{})});
 iniciar();

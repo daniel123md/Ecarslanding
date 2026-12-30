@@ -18,6 +18,8 @@ const cuentas = new DatabaseSync(path.join(DATOS, 'usuarios.db'));
 cuentas.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;
 CREATE TABLE IF NOT EXISTS usuarios(id INTEGER PRIMARY KEY, usuario TEXT NOT NULL UNIQUE COLLATE NOCASE, clave TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS sesiones(token TEXT PRIMARY KEY, usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE, vence INTEGER NOT NULL);`);
+/* temporal=1: contraseña generada por el servidor, que conviene cambiar */
+if (!cuentas.prepare('PRAGMA table_info(usuarios)').all().some(c => c.name === 'temporal')) cuentas.exec('ALTER TABLE usuarios ADD COLUMN temporal INTEGER NOT NULL DEFAULT 0');
 
 /* ---------- autos ---------- */
 const COL = { marca: 'marca', submarca: 'submarca', modelo: 'modelo', version: 'version', tipo: 'tipo', motor: 'motor', carroceria: 'carroceria', color: 'color', etiqueta: 'etiqueta', familia: 'familia', precio: 'precio_usd', potencia: 'potencia_cv', autonomia: 'autonomia_km', autonomiaNota: 'autonomia_nota', bateria: 'bateria', seguridad: 'seguridad', foto: 'foto', fotoId: 'foto_id' };
@@ -99,13 +101,20 @@ function respaldo() {
 const OPC = { N: 32768, r: 8, p: 3, maxmem: 128 * 1024 * 1024 };
 const derivar = (clave, sal) => new Promise((ok, no) => crypto.scrypt(clave.normalize('NFKC'), sal, 64, OPC, (e, k) => e ? no(e) : ok(k)));
 const FALSA = Buffer.alloc(16).toString('hex') + ':' + Buffer.alloc(64).toString('hex');
-async function crearUsuario(usuario, clave) {
+async function crearUsuario(usuario, clave, temporal = false) {
   usuario = String(usuario || '').trim();
   if (!/^[\w.@+-]{3,80}$/.test(usuario)) throw new Error('El usuario debe tener entre 3 y 80 letras, números o . _ @ + -');
   if (String(clave || '').length < 10) throw new Error('La contraseña debe tener al menos 10 caracteres.');
   const sal = crypto.randomBytes(16), h = await derivar(clave, sal);
-  cuentas.prepare('INSERT INTO usuarios(usuario,clave) VALUES(?,?) ON CONFLICT(usuario) DO UPDATE SET clave=excluded.clave').run(usuario, sal.toString('hex') + ':' + h.toString('hex'));
+  cuentas.prepare('INSERT INTO usuarios(usuario,clave,temporal) VALUES(?,?,?) ON CONFLICT(usuario) DO UPDATE SET clave=excluded.clave,temporal=excluded.temporal').run(usuario, sal.toString('hex') + ':' + h.toString('hex'), temporal ? 1 : 0);
   cuentas.prepare('DELETE FROM sesiones WHERE usuario_id=(SELECT id FROM usuarios WHERE usuario=?)').run(usuario);
+}
+/* Usuario por defecto: se crea solo la primera vez, con una contraseña distinta en cada instalación */
+async function crearPorDefecto() {
+  const L = 'abcdefghjkmnpqrstuvwxyz23456789', grupo = () => Array.from({ length: 4 }, () => L[crypto.randomInt(L.length)]).join('');
+  const clave = [grupo(), grupo(), grupo(), grupo()].join('-');
+  await crearUsuario('admin', clave, true);
+  return clave;
 }
 async function comprobar(usuario, clave) {
   const u = cuentas.prepare('SELECT * FROM usuarios WHERE usuario=?').get(usuario);
@@ -120,8 +129,8 @@ function abrirSesion(id) {
   cuentas.prepare('INSERT INTO sesiones VALUES(?,?,?)').run(huella(t), id, Date.now() + DURA);
   return t;
 }
-const sesion = t => t ? cuentas.prepare('SELECT u.id,u.usuario FROM sesiones s JOIN usuarios u ON u.id=s.usuario_id WHERE s.token=? AND s.vence>?').get(huella(t), Date.now()) : null;
+const sesion = t => t ? cuentas.prepare('SELECT u.id,u.usuario,u.temporal FROM sesiones s JOIN usuarios u ON u.id=s.usuario_id WHERE s.token=? AND s.vence>?').get(huella(t), Date.now()) : null;
 const cerrarSesion = t => t && cuentas.prepare('DELETE FROM sesiones WHERE token=?').run(huella(t));
 const hayUsuarios = () => cuentas.prepare('SELECT COUNT(*) n FROM usuarios').get().n > 0;
 
-module.exports = { DATOS, FOTOS, DURA, Invalido, tipos, autos, guardarAuto, borrarAuto, respaldo, crearUsuario, comprobar, abrirSesion, sesion, cerrarSesion, hayUsuarios };
+module.exports = { DATOS, FOTOS, DURA, Invalido, tipos, autos, guardarAuto, borrarAuto, respaldo, crearUsuario, crearPorDefecto, comprobar, abrirSesion, sesion, cerrarSesion, hayUsuarios };

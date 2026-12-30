@@ -6,11 +6,15 @@ El sitio y el panel leen el mismo archivo, `datos/autos.db`. Lo que guardas en e
 
 1. Instala Node.js 22.13 o superior desde https://nodejs.org (la versión LTS sirve).
 2. Abre una terminal en esta carpeta.
-3. Crea tu cuenta del panel: `npm run usuario`
-4. Enciende el servidor: `npm start`
-5. Abre http://localhost:3000 (sitio) y http://localhost:3000/panel/ (panel).
+3. Enciende el servidor: `npm start`
+4. La primera vez, la terminal muestra el usuario por defecto, `admin`, y su contraseña. Cópiala: aparece una sola vez.
+5. Abre http://localhost:3000/panel/ y entra. El panel te pide cambiar la contraseña.
 
-No hay que instalar nada más: el proyecto no usa paquetes externos. Para cambiar una contraseña, repite el paso 3 con el mismo usuario.
+El sitio está en http://localhost:3000. Al pie de cada página, **Administrar** también lleva al panel.
+
+No hay que instalar nada más: el proyecto no usa paquetes externos. La contraseña se cambia en el panel, con el botón **Contraseña**. Si la olvidas o quieres crear otra cuenta, ejecuta `npm run usuario`.
+
+La contraseña inicial es distinta en cada instalación y no está en el código, para que nadie que vea este repositorio pueda entrar a tu panel.
 
 ## Subirlo a un hosting
 
@@ -23,7 +27,7 @@ Configura estas variables de entorno:
 | `DATOS` | Carpeta del disco persistente, por ejemplo `/datos`. Si falta, se usa `datos/` dentro del proyecto. |
 | `PROXY` | Pon `1` cuando el hosting te da HTTPS delante del servidor, que es lo normal. Protege la sesión y registra bien las direcciones. No la pongas si nadie está delante. |
 | `URL_SITIO` | Dirección final, por ejemplo `https://www.midominio.com`. Hace que el enlace se vea bien al compartirlo en WhatsApp o Facebook. |
-| `ADMIN_USUARIO` y `ADMIN_CLAVE` | Crean la primera cuenta si no puedes abrir una terminal. Bórralas después de entrar. |
+| `ADMIN_USUARIO` y `ADMIN_CLAVE` | Opcionales. Crean la primera cuenta con los datos que elijas. Si faltan, se crea `admin` y su contraseña sale en los registros (logs) del hosting. |
 | `PORT` | Puerto. Casi siempre lo pone el hosting. |
 
 Comando de inicio: `npm start`. También hay un `Dockerfile`; monta el volumen en `/datos`.
